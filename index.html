@@ -92,10 +92,59 @@
                   transform: scale(1.1);
                   box-shadow: 0 0 60px rgba(220,38,38,1), 0 0 100px rgba(220,38,38,0.4);
                 }
+
+                /* ── Animações dos botões de compra ── */
+                @keyframes btn-glow-green {
+                  0%, 100% { box-shadow: 0 0 8px rgba(34,197,94,0.25); }
+                  50%       { box-shadow: 0 0 14px rgba(34,197,94,0.4); }
+                }
+                @keyframes btn-glow-red {
+                  0%, 100% { box-shadow: 0 0 8px rgba(220,38,38,0.25); }
+                  50%       { box-shadow: 0 0 14px rgba(220,38,38,0.4); }
+                }
+                @keyframes btn-lift {
+                  0%, 100% { transform: translateY(0)   scale(1);    }
+                  50%       { transform: translateY(-4px) scale(1.025); }
+                }
+
+                .btn-animated-green {
+                  display: block;
+                  width: 100%;
+                  text-align: center;
+                  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+                  color: #fff;
+                  font-weight: 900;
+                  padding: 18px 24px;
+                  border-radius: 10px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.08em;
+                  font-size: 1.125rem;
+                  text-decoration: none;
+                  animation: btn-glow-green 2s ease-in-out infinite,
+                             btn-lift       2s ease-in-out infinite;
+                  transition: filter .2s;
+                  box-sizing: border-box;
+                }
+                .btn-animated-green:hover { filter: brightness(1.15); }
+
+                .btn-animated-red {
+                  animation: btn-glow-red 2s ease-in-out infinite,
+                             btn-lift     2s ease-in-out infinite;
+                }
+
+                /* modal popup button */
+                @keyframes btn-glow-green-modal {
+                  0%, 100% { box-shadow: 0 0 8px rgba(22,163,74,0.25); }
+                  50%       { box-shadow: 0 0 14px rgba(34,197,94,0.4); }
+                }
+                .btn-modal-green {
+                  animation: btn-glow-green-modal 2s ease-in-out infinite,
+                             btn-lift             2s ease-in-out infinite;
+                }
               </style>
               <script src="./Enigma na Caixa_files/player.js.transferir" defer></script>
               <div class="flex justify-center" style="margin-bottom: 24px;">
-                <button id="btn" onclick="scrollToSection(&#39;offer&#39;)" class="bg-red-700 hover:bg-red-600 text-white font-bold py-4 px-8 md:px-10 rounded-lg text-lg uppercase tracking-widest shadow-[0_0_30px_rgba(220,38,38,0.4)] transition-all transform hover:scale-105 border border-red-500/30 flex items-center justify-center gap-2">
+                <button id="btn" onclick="scrollToSection(&#39;offer&#39;)" class="bg-red-700 hover:bg-red-600 text-white font-bold py-4 px-8 md:px-10 rounded-lg text-lg uppercase tracking-widest border border-red-500/30 flex items-center justify-center gap-2 btn-animated-red">
                   QUERO ACESSAR
                 </button>
               </div>
@@ -536,7 +585,7 @@
                     </svg><span class="text-zinc-400 text-sm">Garantia de satisfação de 7 dias</span></li>
 </ul>
 
-<button id="btn-basico" onclick="abrirModalUpsell()" class="block w-full text-center bg-red-700 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-lg uppercase tracking-wider transition-all transform hover:scale-[1.02] cursor-pointer">
+<button id="btn-basico" onclick="abrirModalUpsell()" class="block w-full text-center bg-red-700 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-lg uppercase tracking-wider cursor-pointer btn-animated-red">
   Quero o Básico
 </button>
 
@@ -602,7 +651,7 @@
                       </svg></div><span class="text-zinc-300 text-sm leading-snug">Entrega instantânea para começar hoje</span>
                   </li>
 
-                </ul><a id="btn-completo" href="https://pay.wiapy.com/3adzd-leKmb9" target="_blank" rel="noopener noreferrer" class="block w-full text-center bg-green-600 hover:bg-green-500 text-white font-black py-4 px-6 rounded-lg uppercase tracking-wider text-lg transition-all transform hover:scale-[1.02] shadow-lg shadow-green-900/20 animate-pulse-slow">
+                </ul><a id="btn-completo" href="https://pay.wiapy.com/3adzd-leKmb9" target="_blank" rel="noopener noreferrer" class="btn-animated-green">
   Quero o Completo
 </a>
 
@@ -668,8 +717,9 @@
 
           <!-- botão aceitar -->
           <a href="https://pay.wiapy.com/BT3Fn093DCi" target="_blank" rel="noopener noreferrer"
-             style="display:block; width:100%; background:#16a34a; color:#fff; font-size:15px; font-weight:900; text-transform:uppercase; letter-spacing:1.2px; padding:13px; border-radius:10px; text-decoration:none; margin-bottom:10px; box-shadow:0 0 20px rgba(22,163,74,0.4); transition:opacity .2s; box-sizing:border-box;"
-             onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+             class="btn-modal-green"
+             style="display:block; width:100%; background:linear-gradient(135deg,#22c55e 0%,#15803d 100%); color:#fff; font-size:15px; font-weight:900; text-transform:uppercase; letter-spacing:1.2px; padding:13px; border-radius:10px; text-decoration:none; margin-bottom:10px; box-sizing:border-box; transition:filter .2s;"
+             onmouseover="this.style.filter='brightness(1.15)'" onmouseout="this.style.filter='none'">
             ✅ Sim! Quero o Completo por R$ 42,00
           </a>
 
