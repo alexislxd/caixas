@@ -54,9 +54,45 @@
                 50 CASOS CRIMINAIS + <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-800">LIVROS E JOGOS</span></h1>
               <p class="text-zinc-400 text-lg md:text-xl max-w-2xl font-light leading-relaxed" style="margin-bottom: 48px;">
                 Tenha acesso a <strong>50 casos criminais</strong>, jogos, arquivos de investigação alienígena, livros proibidos e muito mais em um kit digital que transforma sua noite em uma operação secreta.</p>
-              <div style="max-width: 540px; width: 100%; aspect-ratio: 9/16; position: relative; margin-bottom: 48px;">
-                <iframe loading="lazy" src="./Enigma na Caixa_files/1140814563.html" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" title="Enigma na Caixa"></iframe>
+              <div id="vsl-wrapper" style="max-width: 540px; width: 100%; aspect-ratio: 9/16; position: relative; margin-bottom: 48px; background:#000; border-radius:10px; overflow:hidden;">
+                <!-- iframe: carregado com autoplay ao clicar no play -->
+                <iframe id="vsl-iframe" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" style="position:absolute; top:0; left:0; width:100%; height:100%; display:none; border:none;" title="Enigma na Caixa"></iframe>
+
+                <!-- Thumbnail + botão de play animado -->
+                <div id="vsl-play-btn" onclick="iniciarVideo()" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; background:#000; border-radius:10px; overflow:hidden;">
+                  <!-- thumbnail do vídeo -->
+                  <img src="./Enigma na Caixa_files/2087962700-cdf0745371b80b6d2685851eba83ccde10daf4dfb3ea3cb82cad1d91c000f3d7-d" alt="Miniatura do vídeo" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.75; pointer-events:none;">
+                  <!-- gradiente sobre a thumbnail -->
+                  <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%); pointer-events:none;"></div>
+                  <!-- botão play -->
+                  <div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:14px; z-index:2;">
+                    <div style="position:relative; display:flex; align-items:center; justify-content:center;">
+                      <!-- anel pulsante externo -->
+                      <div style="position:absolute; width:100px; height:100px; border-radius:50%; background:rgba(220,38,38,0.2); animation:vsl-pulse 2s ease-out infinite;"></div>
+                      <!-- anel pulsante médio -->
+                      <div style="position:absolute; width:80px; height:80px; border-radius:50%; background:rgba(220,38,38,0.3); animation:vsl-pulse 2s ease-out 0.5s infinite;"></div>
+                      <!-- círculo principal -->
+                      <div id="vsl-play-circle" style="position:relative; width:68px; height:68px; border-radius:50%; background:linear-gradient(135deg,#dc2626,#991b1b); display:flex; align-items:center; justify-content:center; box-shadow:0 0 40px rgba(220,38,38,0.8), 0 0 80px rgba(220,38,38,0.3); transition:transform 0.2s, box-shadow 0.2s;">
+                        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-left:5px;">
+                          <path d="M0 0L24 14L0 28V0Z" fill="white"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <span style="color:#fff; font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; text-shadow:0 2px 8px rgba(0,0,0,0.8);">Assistir ao vídeo</span>
+                  </div>
+                </div>
               </div>
+              <style>
+                @keyframes vsl-pulse {
+                  0%   { transform: scale(1);   opacity: 0.9; }
+                  70%  { transform: scale(1.7); opacity: 0; }
+                  100% { transform: scale(1.7); opacity: 0; }
+                }
+                #vsl-play-btn:hover #vsl-play-circle {
+                  transform: scale(1.1);
+                  box-shadow: 0 0 60px rgba(220,38,38,1), 0 0 100px rgba(220,38,38,0.4);
+                }
+              </style>
               <script src="./Enigma na Caixa_files/player.js.transferir" defer></script>
               <div class="flex justify-center" style="margin-bottom: 24px;">
                 <button id="btn" onclick="scrollToSection(&#39;offer&#39;)" class="bg-red-700 hover:bg-red-600 text-white font-bold py-4 px-8 md:px-10 rounded-lg text-lg uppercase tracking-widest shadow-[0_0_30px_rgba(220,38,38,0.4)] transition-all transform hover:scale-105 border border-red-500/30 flex items-center justify-center gap-2">
@@ -589,50 +625,50 @@
       </div></main>
 
       <!-- MODAL UPSELL PLANO COMPLETO -->
-      <div id="modal-upsell" style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:16px; overflow-y:auto;">
+      <div id="modal-upsell" style="display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; padding:12px;">
         <!-- overlay -->
         <div onclick="fecharModalUpsell()" style="position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(4px);"></div>
         <!-- caixa -->
-        <div style="position:relative; background:#0a0a0a; border:2px solid #dc2626; border-radius:20px; max-width:480px; width:100%; padding:32px 28px; box-shadow:0 0 60px rgba(220,38,38,0.3); text-align:center; margin:auto;">
+        <div style="position:relative; background:#0a0a0a; border:2px solid #dc2626; border-radius:16px; max-width:420px; width:100%; max-height:92vh; overflow-y:auto; padding:20px 18px 16px; box-shadow:0 0 60px rgba(220,38,38,0.3); text-align:center; margin:auto;">
           <!-- fechar -->
-          <button onclick="irParaBasico()" style="position:absolute; top:14px; right:16px; background:none; border:none; color:#71717a; font-size:22px; cursor:pointer; line-height:1;">✕</button>
+          <button onclick="irParaBasico()" style="position:absolute; top:10px; right:12px; background:none; border:none; color:#71717a; font-size:20px; cursor:pointer; line-height:1;">✕</button>
 
           <!-- badge -->
-          <div style="display:inline-block; background:#7f1d1d; color:#fca5a5; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:5px 14px; border-radius:999px; margin-bottom:18px;">
+          <div style="display:inline-block; background:#7f1d1d; color:#fca5a5; font-size:10px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:4px 12px; border-radius:999px; margin-bottom:10px;">
             ⚡ Oferta Exclusiva — Só Agora
           </div>
 
-          <h2 style="color:#fff; font-size:22px; font-weight:900; margin:0 0 8px; line-height:1.3;">
+          <h2 style="color:#fff; font-size:18px; font-weight:900; margin:0 0 6px; line-height:1.3;">
             Espera! Antes de ir...<br>
             <span style="color:#dc2626;">Leva o Plano Completo</span>
           </h2>
-          <p style="color:#a1a1aa; font-size:14px; margin:0 0 20px; line-height:1.6;">
+          <p style="color:#a1a1aa; font-size:13px; margin:0 0 12px; line-height:1.5;">
             Por apenas <strong style="color:#fff;">R$ 8,00 a mais</strong> você sai do Básico e vai para o <strong style="color:#fff;">plano completo</strong>.
           </p>
 
           <!-- lista de benefícios -->
-          <div style="background:#111111; border:1px solid #27272a; border-radius:12px; padding:16px 20px; margin-bottom:20px; text-align:left;">
-            <p style="color:#fff; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; margin:0 0 12px;">O que você leva a mais:</p>
-            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px;">
-              <li style="display:flex; align-items:flex-start; gap:10px; color:#d4d4d8; font-size:13px;"><span style="color:#4ade80; font-size:14px; margin-top:1px;">✔</span> Tudo do Plano Básico (50 casos criminais)</li>
-              <li style="display:flex; align-items:flex-start; gap:10px; color:#d4d4d8; font-size:13px;"><span style="color:#4ade80; font-size:14px; margin-top:1px;">✔</span> Jogos de investigação alienígena e paranormal</li>
-              <li style="display:flex; align-items:flex-start; gap:10px; color:#d4d4d8; font-size:13px;"><span style="color:#4ade80; font-size:14px; margin-top:1px;">✔</span> Coleção de livros proibidos criminais</li>
-              <li style="display:flex; align-items:flex-start; gap:10px; color:#d4d4d8; font-size:13px;"><span style="color:#4ade80; font-size:14px; margin-top:1px;">✔</span> +10 Jogos Adultos (Uno Picante, Verdade ou Desafio…)</li>
-              <li style="display:flex; align-items:flex-start; gap:10px; color:#d4d4d8; font-size:13px;"><span style="color:#4ade80; font-size:14px; margin-top:1px;">✔</span> Novos casos adicionados regularmente</li>
-              <li style="display:flex; align-items:flex-start; gap:10px; color:#d4d4d8; font-size:13px;"><span style="color:#4ade80; font-size:14px; margin-top:1px;">✔</span> <strong style="color:#fff;">Acesso Vitalício</strong> — paga uma vez, tem para sempre</li>
+          <div style="background:#111111; border:1px solid #27272a; border-radius:10px; padding:10px 14px; margin-bottom:12px; text-align:left;">
+            <p style="color:#fff; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; margin:0 0 8px;">O que você leva a mais:</p>
+            <ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px;">
+              <li style="display:flex; align-items:flex-start; gap:8px; color:#d4d4d8; font-size:12px;"><span style="color:#4ade80; font-size:13px; margin-top:1px;">✔</span> Tudo do Plano Básico (50 casos criminais)</li>
+              <li style="display:flex; align-items:flex-start; gap:8px; color:#d4d4d8; font-size:12px;"><span style="color:#4ade80; font-size:13px; margin-top:1px;">✔</span> Jogos de investigação alienígena e paranormal</li>
+              <li style="display:flex; align-items:flex-start; gap:8px; color:#d4d4d8; font-size:12px;"><span style="color:#4ade80; font-size:13px; margin-top:1px;">✔</span> Coleção de livros proibidos criminais</li>
+              <li style="display:flex; align-items:flex-start; gap:8px; color:#d4d4d8; font-size:12px;"><span style="color:#4ade80; font-size:13px; margin-top:1px;">✔</span> +10 Jogos Adultos (Uno Picante, Verdade ou Desafio…)</li>
+              <li style="display:flex; align-items:flex-start; gap:8px; color:#d4d4d8; font-size:12px;"><span style="color:#4ade80; font-size:13px; margin-top:1px;">✔</span> Novos casos adicionados regularmente</li>
+              <li style="display:flex; align-items:flex-start; gap:8px; color:#d4d4d8; font-size:12px;"><span style="color:#4ade80; font-size:13px; margin-top:1px;">✔</span> <strong style="color:#fff;">Acesso Vitalício</strong> — paga uma vez, tem para sempre</li>
             </ul>
           </div>
 
           <!-- preço -->
-          <div style="background:#18181b; border:1px solid #3f3f46; border-radius:12px; padding:14px 20px; margin-bottom:22px;">
-            <p style="color:#71717a; font-size:12px; text-decoration:line-through; margin:0 0 4px;">De R$ 59,00</p>
-            <p style="margin:0; color:#fff; font-size:38px; font-weight:900; line-height:1;">R$ 42,00 <span style="font-size:13px; color:#a1a1aa; font-weight:400;">só hoje</span></p>
-            <p style="color:#4ade80; font-size:12px; margin:8px 0 0; font-weight:700;">✔ Economia de R$ 17,00 agora</p>
+          <div style="background:#18181b; border:1px solid #3f3f46; border-radius:10px; padding:10px 14px; margin-bottom:12px;">
+            <p style="color:#71717a; font-size:11px; text-decoration:line-through; margin:0 0 2px;">De R$ 59,00</p>
+            <p style="margin:0; color:#fff; font-size:28px; font-weight:900; line-height:1.1;">R$ 42,00 <span style="font-size:12px; color:#a1a1aa; font-weight:400;">só hoje</span></p>
+            <p style="color:#4ade80; font-size:11px; margin:6px 0 0; font-weight:700;">✔ Economia de R$ 17,00 agora</p>
           </div>
 
           <!-- botão aceitar -->
           <a href="https://pay.wiapy.com/BT3Fn093DCi" target="_blank" rel="noopener noreferrer"
-             style="display:block; width:100%; background:#16a34a; color:#fff; font-size:16px; font-weight:900; text-transform:uppercase; letter-spacing:1.5px; padding:16px; border-radius:10px; text-decoration:none; margin-bottom:12px; box-shadow:0 0 24px rgba(22,163,74,0.4); transition:opacity .2s;"
+             style="display:block; width:100%; background:#16a34a; color:#fff; font-size:15px; font-weight:900; text-transform:uppercase; letter-spacing:1.2px; padding:13px; border-radius:10px; text-decoration:none; margin-bottom:10px; box-shadow:0 0 20px rgba(22,163,74,0.4); transition:opacity .2s; box-sizing:border-box;"
              onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
             ✅ Sim! Quero o Completo por R$ 42,00
           </a>
@@ -658,9 +694,75 @@
   </div>
 <script>
   function scrollToSection(id) {
-    const el = document.getElementById(id);
+    var el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var nav = document.querySelector('nav');
+    var navH = nav ? nav.offsetHeight : 64;
+
+    // Posição absoluta: soma todos os offsetTop até a raiz
+    function getAbsoluteTop(element) {
+      var top = 0;
+      while (element) {
+        top += element.offsetTop || 0;
+        element = element.offsetParent;
+      }
+      return top;
+    }
+
+    function executeScroll() {
+      var top = getAbsoluteTop(el) - navH - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    // A causa real do problema no 1º clique:
+    // imagens com loading="lazy" entre o topo e a seção têm altura 0 antes de carregar.
+    // Quando o scroll desce e elas carregam, empurram a seção para baixo.
+    // Solução: remover o lazy de todas, esperar todas carregarem, só então rolar.
+    var lazyImgs = Array.prototype.slice.call(document.querySelectorAll('img[loading="lazy"]'));
+    var notLoaded = lazyImgs.filter(function(img) { return !img.complete; });
+
+    if (notLoaded.length === 0) {
+      // Tudo já carregou — rola direto com delay mínimo de estabilização
+      setTimeout(executeScroll, 80);
+      return;
+    }
+
+    var done = 0;
+    var total = notLoaded.length;
+    var scrolled = false;
+    // Timeout de segurança: rola mesmo que alguma imagem dê erro ou demore >2s
+    var safetyTimer = setTimeout(function() {
+      if (!scrolled) { scrolled = true; executeScroll(); }
+    }, 2000);
+
+    function onImgDone() {
+      done++;
+      if (done >= total && !scrolled) {
+        scrolled = true;
+        clearTimeout(safetyTimer);
+        setTimeout(executeScroll, 80); // 80ms para o browser reflow após carregamento
+      }
+    }
+
+    notLoaded.forEach(function(img) {
+      img.addEventListener('load',  onImgDone, { once: true });
+      img.addEventListener('error', onImgDone, { once: true });
+      img.removeAttribute('loading'); // força carregamento imediato
+    });
+  }
+
+  function iniciarVideo() {
+    var btn = document.getElementById('vsl-play-btn');
+    var iframe = document.getElementById('vsl-iframe');
+    if (!btn || !iframe) return;
+    // Carrega o Vimeo com autoplay=1 (funciona pois é ação do usuário)
+    iframe.src = 'https://player.vimeo.com/video/1140814563?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1';
+    iframe.style.display = 'block';
+    // Esconde o botão/thumbnail com fade
+    btn.style.transition = 'opacity 0.35s';
+    btn.style.opacity = '0';
+    btn.style.pointerEvents = 'none';
+    setTimeout(function() { btn.style.display = 'none'; }, 380);
   }
 
   var _basicoUrl = 'https://pay.wiapy.com/hO3Uhm22NLte';
@@ -679,7 +781,7 @@
 
   function irParaBasico() {
     fecharModalUpsell();
-    window.open(_basicoUrl, '_blank');
+    window.location.href = _basicoUrl;
   }
 
   document.addEventListener('keydown', function(e) {
